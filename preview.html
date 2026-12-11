@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Bank · Payment confirmation</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #e9edf2;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1rem;
+    }
+
+    .transfer-card {
+      max-width: 440px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 18px 30px -10px rgba(0, 20, 30, 0.15), 0 6px 10px -4px rgba(0, 0, 0, 0.02);
+      padding: 1.4rem 1.4rem 1.5rem;
+      border: 1px solid #d5dce5;
+    }
+
+    .bank-header {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .bank-header i {
+      font-size: 1.4rem;
+      color: #0f2b3d;
+      background: #eef3f8;
+      padding: 0.35rem;
+      border-radius: 10px;
+    }
+
+    .bank-header span {
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.3px;
+      color: #0f2b3d;
+      background: #f1f6fc;
+      padding: 0.2rem 0.9rem 0.2rem 0.7rem;
+      border-radius: 40px;
+      border: 1px solid #cddae8;
+    }
+
+    .tick-section {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 0.6rem;
+    }
+
+    .tick-circle {
+      background: #1c8b3c;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px -6px rgba(28, 139, 60, 0.35);
+      border: 2px solid #ffffff;
+      outline: 1px solid #d0e0d6;
+    }
+
+    .tick-circle i {
+      font-size: 1.9rem;
+      color: white;
+      line-height: 1;
+    }
+
+    .amount-block {
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .amount-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #476b84;
+      margin-bottom: 0.2rem;
+    }
+
+    .amount-value {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+      color: #0f2b3d;
+      line-height: 1.15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.05rem;
+    }
+
+    .amount-value .currency {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1e4b63;
+      margin-right: 0.1rem;
+    }
+
+    .amount-value .cents {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #3b5e78;
+      align-self: flex-end;
+      margin-bottom: 0.22rem;
+    }
+
+    .sent-text {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #2a4b62;
+      background: #f5f9ff;
+      padding: 0.35rem 1.1rem;
+      border-radius: 40px;
+      display: inline-block;
+      margin: 0 auto 0.4rem;
+      border: 1px solid #d7e2ed;
+      letter-spacing: 0.3px;
+      width: fit-content;
+    }
+
+    .sent-text i {
+      color: #1c8b3c;
+      margin-right: 0.35rem;
+      font-size: 0.8rem;
+    }
+
+    .awaiting-block {
+      background: #f3f7fc;
+      border-left: 4px solid #1a4c6e;
+      border-radius: 14px;
+      padding: 0.75rem 0.9rem;
+      margin: 0.9rem 0 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    }
+
+    .awaiting-icon {
+      font-size: 1.3rem;
+      color: #1a4c6e;
+      background: #ffffffd5;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cddae8;
+      flex-shrink: 0;
+    }
+
+    .awaiting-content h4 {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #0f2b3d;
+      margin-bottom: 0.1rem;
+    }
+
+    .awaiting-content p {
+      font-size: 0.7rem;
+      color: #4f6f89;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .awaiting-content p i {
+      font-size: 0.55rem;
+      color: #9aabb9;
+    }
+
+    .share-section {
+      margin-top: 1rem;
+      border-top: 1px dashed #b8cadb;
+      padding-top: 0.9rem;
+    }
+
+    .share-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #2b5a77;
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .share-label i {
+      font-size: 0.75rem;
+      color: #1a4c6e;
+      background: #e3ecf5;
+      padding: 0.2rem;
+      border-radius: 6px;
+    }
+
+    .link-container {
+      display: flex;
+      background: #f7faff;
+      border: 1px solid #cbd9e9;
+      border-radius: 60px;
+      padding: 0.25rem 0.25rem 0.25rem 1rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .link-input {
+      font-size: 0.78rem;
+      color: #1a3c54;
+      font-weight: 500;
+      border: none;
+      background: transparent;
+      padding: 0.4rem 0;
+      outline: none;
+      width: 100%;
+      font-family: inherit;
+      letter-spacing: -0.2px;
+      min-width: 0;
+    }
+
+    .link-input:focus {
+      background: #ffffff;
+    }
+
+    .copy-btn {
+      background: #1a4c6e;
+      border: none;
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.5rem 0.95rem;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+      transition: 0.15s;
+      border: 1px solid #0d2d41;
+      letter-spacing: 0.2px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover { background: #0f3852; }
+    .copy-btn:active { transform: scale(0.97); }
+
+    .footnote {
+      text-align: center;
+      margin-top: 0.8rem;
+      font-size: 0.62rem;
+      color: #7996ad;
+      letter-spacing: 0.2px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .footnote i {
+      font-size: 0.58rem;
+      color: #5f7e96;
+    }
+
+    @media (max-width: 480px) {
+      .transfer-card { padding: 1.2rem 1.2rem 1.3rem; }
+      .amount-value { font-size: 2.1rem; }
+      .amount-value .currency { font-size: 1.3rem; }
+      .amount-value .cents { font-size: 1.2rem; }
+      .tick-circle { width: 50px; height: 50px; }
+      .tick-circle i { font-size: 1.7rem; }
+      .awaiting-block { padding: 0.65rem 0.75rem; gap: 0.5rem; }
+      .awaiting-icon { width: 32px; height: 32px; font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="transfer-card">
+    <div class="bank-header">
+      <i class="fas fa-university"></i>
+      <span>Amazon Bank</span>
+    </div>
+
+    <div class="tick-section">
+      <div class="tick-circle">
+        <i class="fas fa-check"></i>
+      </div>
+    </div>
+
+    <div class="amount-block">
+      <div class="amount-label">Transfer sent</div>
+      <div class="amount-value" id="displayAmount">
+        <span class="currency" id="displayCurrency">$</span><span id="displayMain">3,250</span><span class="cents" id="displayCents">.00</span>
+      </div>
+      <div class="sent-text">
+        <i class="fas fa-check-circle"></i> You have sent
+      </div>
+    </div>
+
+    <div class="awaiting-block">
+      <div class="awaiting-icon">
+        <i class="fas fa-clock"></i>
+      </div>
+      <div class="awaiting-content">
+        <h4>Awaiting cashout from receiver</h4>
+        <p><i class="fas fa-circle"></i> Funds available once receiver confirms</p>
+      </div>
+    </div>
+
+    <div class="share-section">
+      <div class="share-label">
+        <i class="fas fa-link"></i> Share payment link
+      </div>
+      <div class="link-container">
+        <input type="text" class="link-input" id="shareLinkInput" value="" spellcheck="false">
+        <button class="copy-btn" id="copyLinkBtn">
+          <i class="far fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="footnote">
+      <i class="fas fa-shield-alt"></i> Secured by Amazon Bank · Instant transfer
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // Parse query params
+      const params = new URLSearchParams(window.location.search);
+      const amountParam = params.get('a') || '3250.00';
+      const currencyParam = params.get('c') || '$';
+      const idParam = params.get('id') || 'TRX-9F2K7D';
+
+      const displayCurrency = document.getElementById('displayCurrency');
+      const displayMain = document.getElementById('displayMain');
+      const displayCents = document.getElementById('displayCents');
+      const shareLinkInput = document.getElementById('shareLinkInput');
+      const copyBtn = document.getElementById('copyLinkBtn');
+
+      // Format amount
+      function parseAmount(raw) {
+        let cleaned = String(raw).replace(/[^0-9.]/g, '');
+        const dotIndex = cleaned.indexOf('.');
+        if (dotIndex !== -1) {
+          cleaned = cleaned.slice(0, dotIndex + 1) + cleaned.slice(dotIndex + 1).replace(/\./g, '');
+        }
+        if (cleaned === '' || cleaned === '.') return { main: '0', cents: '00' };
+        const parts = cleaned.split('.');
+        let mainPart = parts[0] || '0';
+        let centsPart = parts[1] || '00';
+        centsPart = centsPart.padEnd(2, '0').slice(0, 2);
+        mainPart = mainPart.replace(/^0+(?=\d)/, '') || '0';
+        const mainWithCommas = mainPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return { main: mainWithCommas, cents: centsPart };
+      }
+
+      const { main, cents } = parseAmount(amountParam);
+      displayCurrency.textContent = currencyParam;
+      displayMain.textContent = main;
+      displayCents.textContent = '.' + cents;
+
+      // Build the shareable link (editable)
+      // Short display link like: amazonbank.com/p/XXXXXXXX
+      // But the actual input value shows a friendly short URL
+      const shortDomain = 'amazonbank.com/p/';
+      const shortLink = shortDomain + idParam;
+
+      // Set the editable input value
+      shareLinkInput.value = shortLink;
+
+      // Copy button
+      copyBtn.addEventListener('click', async () => {
+        const linkToCopy = shareLinkInput.value.trim() || shortLink;
+        try {
+          await navigator.clipboard.writeText(linkToCopy);
+          const originalHTML = copyBtn.innerHTML;
+          copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied';
+          copyBtn.style.background = '#1c8b3c';
+          copyBtn.style.borderColor = '#136b2d';
+          setTimeout(() => {
+            copyBtn.innerHTML = originalHTML;
+            copyBtn.style.background = '#1a4c6e';
+            copyBtn.style.borderColor = '#0d2d41';
+          }, 1500);
+        } catch (err) {
+          copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied';
+          copyBtn.style.background = '#1c8b3c';
+          setTimeout(() => {
+            copyBtn.innerHTML = '<i class="far fa-copy"></i> Copy';
+            copyBtn.style.background = '#1a4c6e';
+          }, 1500);
+        }
+      });
+
+      // Keep title dynamic
+      document.title = `${currencyParam}${main}.${cents} · Amazon Bank`;
+    })();
+  </script>
+</body>
+</html>
