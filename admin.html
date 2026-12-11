@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Bank · Admin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #e9edf2;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+    }
+
+    .admin-container {
+      max-width: 560px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 18px 35px -10px rgba(0, 20, 30, 0.15);
+      padding: 2rem 2rem 2.2rem;
+      border: 1px solid #d5dce5;
+    }
+
+    .admin-header {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1.8rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .admin-header i {
+      font-size: 1.8rem;
+      color: #0f2b3d;
+      background: #eef3f8;
+      padding: 0.5rem;
+      border-radius: 12px;
+    }
+
+    .admin-header h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #0f2b3d;
+      letter-spacing: -0.3px;
+    }
+
+    .form-group {
+      margin-bottom: 1.3rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #2b5a77;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #cbd9e9;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: #0f2b3d;
+      background: #f7faff;
+      outline: none;
+      transition: 0.15s;
+    }
+
+    .form-group input:focus {
+      border-color: #1a4c6e;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(26, 76, 110, 0.1);
+    }
+
+    .generate-btn {
+      width: 100%;
+      background: #1a4c6e;
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.9rem 1.5rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.15s;
+      border: 1px solid #0d2d41;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+
+    .generate-btn:hover {
+      background: #0f3852;
+      border-color: #09212f;
+    }
+
+    .generate-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Result section */
+    .result-section {
+      margin-top: 1.8rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed #b8cadb;
+      display: none;
+    }
+
+    .result-section.visible {
+      display: block;
+    }
+
+    .result-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #2b5a77;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .result-label i {
+      font-size: 0.8rem;
+      color: #1a4c6e;
+      background: #e3ecf5;
+      padding: 0.2rem;
+      border-radius: 6px;
+    }
+
+    .link-container {
+      display: flex;
+      background: #f7faff;
+      border: 1px solid #cbd9e9;
+      border-radius: 60px;
+      padding: 0.3rem 0.3rem 0.3rem 1rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .link-container:hover {
+      border-color: #7f9bb3;
+    }
+
+    .link-text {
+      font-size: 0.85rem;
+      color: #1a3c54;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+
+    .copy-btn {
+      background: #1a4c6e;
+      border: none;
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.55rem 1.1rem;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+      transition: 0.15s;
+      border: 1px solid #0d2d41;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover { background: #0f3852; }
+    .copy-btn:active { transform: scale(0.97); }
+
+    .preview-btn {
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid #1a4c6e;
+      color: #1a4c6e;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+
+    .preview-btn:hover {
+      background: #f0f6fc;
+    }
+
+    .preview-btn:active {
+      transform: scale(0.98);
+    }
+
+    @media (max-width: 480px) {
+      .admin-container { padding: 1.5rem 1.3rem 1.8rem; }
+      .admin-header h2 { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-container">
+    <div class="admin-header">
+      <i class="fas fa-university"></i>
+      <h2>Amazon Bank · Admin</h2>
+    </div>
+
+    <div class="form-group">
+      <label for="amount">Amount</label>
+      <input type="text" id="amount" placeholder="e.g. 3250.00" value="3250.00">
+    </div>
+
+    <div class="form-group">
+      <label for="currency">Currency symbol</label>
+      <input type="text" id="currency" placeholder="e.g. $, €, £, KSh" value="$">
+    </div>
+
+    <button class="generate-btn" id="generateBtn">
+      <i class="fas fa-bolt"></i> Generate payment card
+    </button>
+
+    <div class="result-section" id="resultSection">
+      <div class="result-label">
+        <i class="fas fa-link"></i> Shortened preview link
+      </div>
+      <div class="link-container">
+        <span class="link-text" id="shortLink">—</span>
+        <button class="copy-btn" id="copyLinkBtn">
+          <i class="far fa-copy"></i> Copy
+        </button>
+      </div>
+
+      <a class="preview-btn" id="previewBtn" href="#" target="_blank">
+        <i class="fas fa-eye"></i> Open preview
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const generateBtn = document.getElementById('generateBtn');
+      const amountInput = document.getElementById('amount');
+      const currencyInput = document.getElementById('currency');
+      const resultSection = document.getElementById('resultSection');
+      const shortLinkEl = document.getElementById('shortLink');
+      const copyLinkBtn = document.getElementById('copyLinkBtn');
+      const previewBtn = document.getElementById('previewBtn');
+
+      // Base URL for the preview page.
+      // IMPORTANT: On Render, this will be your service's URL, e.g. https://your-app.onrender.com/preview.html
+      // We detect dynamically from window.location, falling back to a relative path.
+      const PREVIEW_BASE = (() => {
+        // If served from a file:// or localhost, use relative path.
+        // On Render, window.location.origin will be https://your-app.onrender.com
+        if (window.location.protocol === 'file:') {
+          return 'preview.html';
+        }
+        return window.location.origin + '/preview.html';
+      })();
+
+      // Generate a random short code
+      function generateShortCode() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let code = '';
+        for (let i = 0; i < 8; i++) {
+          code += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return code;
+      }
+
+      // Build the full preview URL with query params
+      function buildPreviewUrl(amount, currency) {
+        const code = generateShortCode();
+        const params = new URLSearchParams({
+          a: amount,
+          c: currency,
+          id: code
+        });
+        return `${PREVIEW_BASE}?${params.toString()}`;
+      }
+
+      // Generate a short display link (for the admin to copy)
+      // We display a friendly shortened form but copy the full URL
+      function buildShortDisplayLink(amount, currency, code) {
+        const host = window.location.host || 'your-app.onrender.com';
+        return `${host}/p/${code}`;
+      }
+
+      generateBtn.addEventListener('click', () => {
+        let rawAmount = amountInput.value.trim() || '0.00';
+        const currency = currencyInput.value.trim() || '$';
+
+        // Clean amount
+        rawAmount = rawAmount.replace(/[^0-9.]/g, '');
+        const dotIndex = rawAmount.indexOf('.');
+        if (dotIndex !== -1) {
+          rawAmount = rawAmount.slice(0, dotIndex + 1) + rawAmount.slice(dotIndex + 1).replace(/\./g, '');
+        }
+        if (rawAmount === '' || rawAmount === '.') rawAmount = '0.00';
+        const parts = rawAmount.split('.');
+        let main = parts[0] || '0';
+        let cents = (parts[1] || '00').padEnd(2, '0').slice(0, 2);
+        main = main.replace(/^0+(?=\d)/, '') || '0';
+        const cleanAmount = main + '.' + cents;
+
+        const code = generateShortCode();
+        const fullPreviewUrl = buildPreviewUrl(cleanAmount, currency).replace(/id=[^&]*/, `id=${code}`);
+        const shortDisplay = buildShortDisplayLink(cleanAmount, currency, code);
+
+        // Update UI
+        shortLinkEl.textContent = shortDisplay;
+        shortLinkEl.dataset.fullUrl = fullPreviewUrl;
+        previewBtn.href = fullPreviewUrl;
+        resultSection.classList.add('visible');
+
+        // Update amount input to formatted version (nice)
+        amountInput.value = cleanAmount;
+      });
+
+      // Copy link
+      copyLinkBtn.addEventListener('click', async () => {
+        const fullUrl = shortLinkEl.dataset.fullUrl || previewBtn.href;
+        try {
+          await navigator.clipboard.writeText(fullUrl);
+          const originalHTML = copyLinkBtn.innerHTML;
+          copyLinkBtn.innerHTML = '<i class="fas fa-check"></i> Copied';
+          copyLinkBtn.style.background = '#1c8b3c';
+          copyLinkBtn.style.borderColor = '#136b2d';
+          setTimeout(() => {
+            copyLinkBtn.innerHTML = originalHTML;
+            copyLinkBtn.style.background = '#1a4c6e';
+            copyLinkBtn.style.borderColor = '#0d2d41';
+          }, 1500);
+        } catch (err) {
+          copyLinkBtn.innerHTML = '<i class="fas fa-check"></i> Copied';
+          copyLinkBtn.style.background = '#1c8b3c';
+          setTimeout(() => {
+            copyLinkBtn.innerHTML = '<i class="far fa-copy"></i> Copy';
+            copyLinkBtn.style.background = '#1a4c6e';
+          }, 1500);
+        }
+      });
+
+      // Auto-generate on page load with defaults
+      window.addEventListener('load', () => {
+        generateBtn.click();
+      });
+    })();
+  </script>
+</body>
+</html>
